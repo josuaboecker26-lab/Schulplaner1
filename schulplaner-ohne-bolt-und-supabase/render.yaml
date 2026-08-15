@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: schulplaner
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt && npm ci && npm run build
+    startCommand: uvicorn backend.server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/school.db
+    disk:
+      name: schulplaner-data
+      mountPath: /var/data
+      sizeGB: 1
